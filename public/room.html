@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Scribbl Clone — Room</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scribbl-bg">
+  <div class="topbar">
+    <div class="brand">Scribbl</div>
+    <div id="roomInfo" class="room-info"></div>
+  </div>
+
+  <div class="game-area">
+    <aside class="left-col">
+      <div class="chat-box">
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Type guess or chat..." autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="canvas-col">
+      <div class="canvas-controls">
+        <div class="left-controls">
+          <input type="color" id="colorPicker" value="#000000">
+          <input type="range" id="sizeRange" min="1" max="24" value="4">
+          <button id="eraserBtn" class="btn">Eraser</button>
+          <button id="clearBtn" class="btn">Clear</button>
+        </div>
+
+        <div class="right-controls">
+          <input id="setWord" placeholder="(optional) set next word">
+          <button id="setWordBtn" class="btn">Set Word</button>
+          <button id="startRoundBtn" class="btn primary">Start Round</button>
+          <div class="timer" id="timer">--</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="board"></canvas>
+      </div>
+
+      <div class="word-hint">
+        <span>Hint:</span> <span id="hintText">—</span>
+        <span class="round-num">Round: <span id="roundNum">0</span></span>
+      </div>
+    </main>
+
+    <aside class="right-col">
+      <div class="players-card">
+        <div class="players-head">Players <span id="playerCount" class="muted">0</span></div>
+        <ul id="playersList" class="players-list"></ul>
+      </div>
+
+      <div class="rules-card">
+        <h4>Rules</h4>
+        <ol>
+          <li>Drawer sees the word privately.</li>
+          <li>Others guess via chat.</li>
+          <li>Correct guess ends round & awards points.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+
+  <!-- drawer chooses one of three choices modal -->
+  <div id="choiceModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Pick a word</h3>
+      <div id="choices" class="choices-row"></div>
+      <p class="muted">You are the drawer — pick one to draw.</p>
+    </div>
+  </div>
+
+  <!-- drawer sees final word modal (private) -->
+  <div id="wordModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Your Word</h3>
+      <div id="modalWord" class="big-word">—</div>
+      <button id="closeModal" class="btn primary">Start Drawing</button>
+    </div>
+  </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

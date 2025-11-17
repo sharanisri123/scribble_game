@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Scribbl Clone — Lobby</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scribbl-bg">
+  <div class="lobby-wrap">
+    <div class="lobby-card">
+      <h1>Scribbl — Lobby</h1>
+      <p>Enter name & join or create a room</p>
+
+      <input id="name" placeholder="Your name">
+      <div class="row">
+        <input id="room" placeholder="Room name (create or join)">
+        <button id="joinBtn" class="btn primary">Join</button>
+      </div>
+
+      <hr>
+
+      <h3>Active rooms</h3>
+      <div id="roomsList" class="rooms-list">Loading...</div>
+      <p class="muted">Click a room to join it</p>
+    </div>
+  </div>
+
+<script>
+async function loadRooms(){
+  const res = await fetch('/api/rooms');
+  const rooms = await res.json();
+  const el = document.getElementById('roomsList');
+  if (!rooms.length) { el.innerHTML = '<div class="muted">No active rooms yet</div>'; return; }
+  el.innerHTML = rooms.map(r => `<div class="room-item"><button onclick="join('${r.roomId}')">${r.roomId}</button> — players: ${r.players} — round: ${r.roundNumber}</div>`).join('');
+}
+function join(r){
+  const name = document.getElementById('name').value.trim();
+  if (!name) return alert('Enter name');
+  location.href = `room.html?name=${encodeURIComponent(name)}&room=${encodeURIComponent(r)}`;
+}
+document.getElementById('joinBtn').addEventListener('click', () => {
+  const name = document.getElementById('name').value.trim();
+  const room = document.getElementById('room').value.trim();
+  if (!name || !room) return alert('Enter both fields');
+  location.href = `room.html?name=${encodeURIComponent(name)}&room=${encodeURIComponent(room)}`;
+});
+loadRooms();
+setInterval(loadRooms, 4000);
+</script>
+</body>
+</html>
